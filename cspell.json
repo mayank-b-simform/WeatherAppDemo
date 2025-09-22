@@ -6,28 +6,39 @@
   "language": "en",
   // words - list of words to be always considered correct
   "words": [
-    "persistor",
-    "Pressable",
-    "MMKV",
-    "Formik",
-    "reduxjs",
+    "Ahmedabad",
     "Apisauce",
-    "Reactotron",
-    "signin",
-    "Pacman",
     "Ashville",
-    "Malinka",
-    "Sharpeye",
-    "Itmeo",
     "Cochiti",
-    "Palo",
-    "Retrowave",
-    "Nega",
+    "dewpoint",
+    "feelslike",
+    "Formik",
+    "heatindex",
     "Inei",
-    "simform"
+    "Itmeo",
+    "localtime",
+    "Locationsaga",
+    "Malinka",
+    "MMKV",
+    "Nega",
+    "Pacman",
+    "Palo",
+    "persistor",
+    "precip",
+    "Pressable",
+    "Reactotron",
+    "reduxjs",
+    "Reqest",
+    "Retrowave",
+    "Sharpeye",
+    "signin",
+    "simform",
+    "weatherapp"
   ],
   // flagWords - list of words to be always considered incorrect
   // This is useful for offensive words and common spelling errors.
   // For example "hte" should be "the"
-  "flagWords": ["hte"]
+  "flagWords": [
+    "hte"
+  ]
 }

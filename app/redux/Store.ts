@@ -50,7 +50,7 @@ const rootReducer = combineReducers({
  */
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-const middlewareList: Array<any> = [];
+const middlewareList: any[] = [];
 
 middlewareList.push(MiddlewareSaga);
 /* Creating a store with the persisted reducer. */
@@ -62,7 +62,7 @@ middlewareList.push(MiddlewareSaga);
  * The default store is configured with the serializableCheck middleware,
  * which allows for actions to be serialized and deserialized.
  */
-let enhancers: Array<any> = [];
+let enhancers: any[] = [];
 if (AppEnvConst.isDevelopment) {
   enhancers = getReactotronEnhancer();
 }

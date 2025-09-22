@@ -1,7 +1,7 @@
-import type { ApiResponse, ApisauceInstance } from 'apisauce';
 import { apiWithCancelToken } from '../configs';
 import { APIConst } from '../constants';
 import type { WeatherCurrentResponse, WeatherLocationResponseItem } from '../types';
+import type { ApiResponse, ApisauceInstance } from 'apisauce';
 
 export interface WeatherServiceType {
   current: (param: Record<string, any>) => Promise<ApiResponse<WeatherCurrentResponse>>;

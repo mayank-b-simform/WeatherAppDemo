@@ -1,11 +1,11 @@
 import { I18n } from '../translations';
 
 /**
-* Freezes an object to make it immutable.
-* @template T
-* @param {T} obj - The object to freeze.
-* @returns {T} The frozen object.
-*/
+ * Freezes an object to make it immutable.
+ * @template T
+ * @param {T} obj - The object to freeze.
+ * @returns {T} The frozen object.
+ */
 const freezeStringsObject = <T>(obj: T): T => Object.freeze(obj);
 
 /**
@@ -17,7 +17,7 @@ const Home = freezeStringsObject({
   details: I18n.t('home:details'),
   signIn: I18n.t('home:signIn'),
   lightTheme: I18n.t('home:lightTheme'),
-  darkTheme: I18n.t('home:darkTheme'),
+  darkTheme: I18n.t('home:darkTheme')
 });
 
 /**
@@ -37,14 +37,14 @@ const Weather = freezeStringsObject({
   uvIndex: I18n.t('weather:uvIndex'),
   uvIndexUnit: I18n.t('weather:uvIndexUnit'),
   searchPlaceholder: I18n.t('weather:searchPlaceholder'),
-  noDataFound: I18n.t('weather:noDataFound'),
+  noDataFound: I18n.t('weather:noDataFound')
 });
 
 /**
  * Contains translated strings for the Details module.
  */
 const Details = freezeStringsObject({
-  title: I18n.t('details:title'),
+  title: I18n.t('details:title')
 });
 
 /**
@@ -60,7 +60,7 @@ const ApiError = freezeStringsObject({
   somethingWentWrong: I18n.t('apiError:somethingWentWrong'),
   unexpectedError: I18n.t('apiError:unexpectedError'),
   cancelSagaError: I18n.t('apiError:cancelSagaError'),
-  error: I18n.t('apiError:error'),
+  error: I18n.t('apiError:error')
 });
 
 /**
@@ -74,7 +74,7 @@ const YupError = freezeStringsObject({
   lowercasePasswordError: I18n.t('yupError:lowercasePasswordError'),
   uppercasePasswordError: I18n.t('yupError:uppercasePasswordError'),
   specialPasswordError: I18n.t('yupError:specialPasswordError'),
-  digitPasswordError: I18n.t('yupError:digitPasswordError'),
+  digitPasswordError: I18n.t('yupError:digitPasswordError')
 });
 
 /**
@@ -83,7 +83,7 @@ const YupError = freezeStringsObject({
 const Auth = freezeStringsObject({
   hintEmail: I18n.t('auth:hintEmail'),
   hintPassword: I18n.t('auth:hintPassword'),
-  btnSignIn: I18n.t('auth:btnSignIn'),
+  btnSignIn: I18n.t('auth:btnSignIn')
 });
 
 /**
@@ -93,10 +93,10 @@ const Auth = freezeStringsObject({
  * @type {Object.<string, Record<string, string>>}
  */
 export default freezeStringsObject({
-    Home,
+  Home,
   Weather,
   Details,
-  ApiError,
+  APIError: ApiError,
   YupError,
   Auth
 });

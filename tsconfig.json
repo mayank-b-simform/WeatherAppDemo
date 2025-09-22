@@ -6,8 +6,8 @@
     ],
     "jsx": "react-native",
     "experimentalDecorators": true,
-    "module": "esnext",
-    "moduleResolution": "node",
+    "module": "node16",
+    "moduleResolution": "node16",
     "typeRoots": [
       "app/types", "node"
     ],
@@ -15,7 +15,6 @@
     "allowJs": true,
     "noEmit": true,
     "importHelpers": true,
-    "preserveValueImports": true,
     "ignoreDeprecations": "5.0",
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,

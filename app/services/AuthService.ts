@@ -1,7 +1,7 @@
-import type { ApiResponse, ApisauceInstance } from 'apisauce';
 import { apiWithCancelToken } from '../configs';
 import { APIConst } from '../constants';
 import type { UserResponse } from '../types';
+import type { ApiResponse, ApisauceInstance } from 'apisauce';
 
 export interface AuthServiceType {
   signIn: (credentials: Record<string, any>) => Promise<ApiResponse<UserResponse>>;

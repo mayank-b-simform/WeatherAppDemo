@@ -55,7 +55,7 @@ function* signIn({ payload }: PayloadAction<Record<string, any>>) {
     authApi.signIn,
     payload,
     signInSuccess,
-    signInFailure,
+    signInFailure
   );
 }
 

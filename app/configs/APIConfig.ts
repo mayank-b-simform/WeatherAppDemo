@@ -17,9 +17,9 @@ import { CANCEL } from 'redux-saga';
 import { call, type CallEffect, cancelled, type CancelledEffect } from 'redux-saga/effects';
 import { Strings, AppEnvConst } from '../constants';
 import { formatString, getErrorResponse } from '../utils/CommonUtils';
+import { APIErrorType } from './APIConfigTypes';
 import { sentryCaptureAPIException } from './SentryConfig';
 import type { ErrorResponse } from '../types';
-import { APIErrorType } from './APIConfigTypes';
 
 /**
  * It creates an Apisauce instance with a base URL and some headers
@@ -175,7 +175,10 @@ function handleClientError(response: ApiErrorResponse<any>, defaultMessage: stri
  * not handled.
  * @returns {ErrorResponse} - the error response to display.
  */
-async function handleError(response: ApiErrorResponse<any>, shouldShowToast: boolean): Promise<ErrorResponse> {
+async function handleError(
+  response: ApiErrorResponse<any>,
+  shouldShowToast: boolean
+): Promise<ErrorResponse> {
   let error: ErrorResponse;
   switch (response.problem) {
     case CLIENT_ERROR:
@@ -199,7 +202,7 @@ async function handleError(response: ApiErrorResponse<any>, shouldShowToast: boo
     default:
       error = handleClientError(response, Strings.APIError.somethingWentWrong);
   }
-  
+
   if (response.problem !== CANCEL_ERROR && shouldShowToast) {
     /**
      * This is where you can show a toast message to the user
@@ -269,14 +272,11 @@ export function* apiCall<Request, Response>(
  * @param {Request} payload - the payload to pass to the api
  * @returns {Generator<CallEffect<unknown> | CancelledEffect, Response, ErrorResponse>}
  */
- export function* apiCallWithReturn<Request, Response>(
+export function* apiCallWithReturn<Request, Response>(
   api: (...args: any[]) => any,
   payload: Request,
   shouldShowToast: boolean = true
-): Generator<
-  CallEffect<unknown> | CancelledEffect,
-  Response | ErrorResponse, any
-> {
+): Generator<CallEffect<unknown> | CancelledEffect, Response | ErrorResponse, any> {
   try {
     const response: ApiResponse<Response, ErrorResponse> = yield call(api, payload);
     if (response.ok) {
@@ -285,10 +285,11 @@ export function* apiCall<Request, Response>(
       const error: ErrorResponse = yield call(handleError, response, shouldShowToast);
       return error;
     }
-  } catch (error: unknown) {
+  } catch {
     return getErrorResponse(Strings.APIError.somethingWentWrong);
   } finally {
     if (yield cancelled()) {
+      // eslint-disable-next-line no-unsafe-finally
       return getErrorResponse(Strings.APIError.cancelSagaError);
     }
   }

@@ -284,12 +284,7 @@ export function getLinkConfiguration(): LinkingOptions<ReactNavigation.RootParam
         [ROUTES.Home]: {
           path: 'home'
         },
-        [ROUTES.SignIn]: {
-          path: 'signIn'
-        },
-        [ROUTES.Details]: {
-          path: 'details'
-        },
+        [ROUTES.Weather]: { path: 'weather' },
         // Used as catch-all - there is a "Home" in signed-in and signed-out stacks!
         [ROUTES.NotFound]: '*'
         // Below a sample of deep link configuration

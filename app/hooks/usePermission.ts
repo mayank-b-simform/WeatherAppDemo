@@ -9,13 +9,17 @@ import {
   request,
   requestMultiple,
   requestNotifications,
-  type Permission,
-  type Rationale
+  type Permission
 } from 'react-native-permissions';
 import useDeepCompareCallback from './useDeepCompareCallback';
 import useDeepCompareEffect from './useDeepCompareEffect';
 
-interface RationaleOptions extends Partial<Rationale> {
+interface RationaleOptions {
+  title?: string;
+  message?: string;
+  buttonPositive?: string;
+  buttonNegative?: string;
+  buttonNeutral?: string;
   customDialogView?: (buttonPositive: () => void, buttonNegative: () => void) => void;
 }
 interface PermissionsOptions {
@@ -653,15 +657,23 @@ export function useMultiplePermissions(
   return [permissionStatus, error, callPermission, getPermissions];
 }
 
+interface NotificationRationale {
+  title: string;
+  message: string;
+  buttonPositive: string;
+  buttonNegative?: string;
+  buttonNeutral?: string;
+}
+
 /**
  * used for notification permission check and request control.
- * @param {Rationale} requestBlocked - The rationale to display when the user is blocked permission.
+ * @param {NotificationRationale} requestBlocked - The rationale to display when the user is blocked permission.
  * @param {PermissionsOptions} options - for initial configuration of hooks.
  * @param {() => void} onGranted - The function to call when the permission is granted.
  * @returns [PermissionStatus | undefined, Error | undefined, () => Promise<void>, () => Promise<void>]
  */
 export function useNotificationPermissions(
-  requestBlocked: Rationale,
+  requestBlocked: NotificationRationale,
   options: PermissionsOptions = {},
   onGranted: () => void = () => {}
 ): [PermissionStatus | undefined, Error | undefined, () => Promise<void>, () => Promise<void>] {
